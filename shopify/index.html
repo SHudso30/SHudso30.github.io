@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sara Hudson, Shopify developer</title>
+<meta name="description" content="I fix and build Shopify stores for small brands: product pages, broken links, custom sections and full store setup, at flat prices.">
+<meta property="og:title" content="Sara Hudson, Shopify developer">
+<meta property="og:description" content="Shopify fixes and builds for small brands, at flat prices.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23421d49'/%3E%3Cpath d='M9 13h14l-1.5 12h-11z' fill='%23ffc233'/%3E%3Cpath d='M12.5 13a3.5 3.5 0 0 1 7 0' fill='none' stroke='%23ffc233' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#421d49;--soft:#6b4f70;--sky:#d5e2fb;--gold:#ffc233;--green:#0b6b4d;--mint:#d8f0e4;--rust:#a3321c;--line:#d9cfdc;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--plum);background:var(--white);font:400 1.0625rem/1.55 "Atkinson Hyperlegible",Verdana,sans-serif}
+h1,h2,h3{font-family:Gabarito,"Trebuchet MS",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{background:var(--sky);padding:20px 0 56px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:36px}
+.bar strong{font-family:Gabarito,sans-serif;font-size:1.2rem}
+.bar a{padding:8px 0}
+.hero{display:grid;gap:36px}
+.hero>*{min-width:0}
+h1{font-size:clamp(2.4rem,8.5vw,4.2rem);letter-spacing:-.02em}
+.lead{font-size:1.2rem;margin:18px 0 26px;max-width:34ch}
+.btn{display:inline-block;background:var(--plum);color:#fff;border:0;border-radius:10px;padding:14px 22px;font:700 1.0625rem/1.2 "Atkinson Hyperlegible",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#5a2b63}
+.found h2{font-size:1.35rem}
+.changes{list-style:none;margin:12px 0 0;padding:0;max-width:30rem}
+.changes li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:11px 0;border-top:1px solid #afc1e6}
+.mark{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:var(--rust);color:#fff;margin-top:1px}
+.fixed .mark{background:var(--green)}
+.demo{justify-self:center;width:100%;max-width:340px}
+.switch{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;padding:4px;margin-bottom:14px}
+.switch button{border:0;background:none;color:var(--plum);font:700 1rem "Atkinson Hyperlegible",sans-serif;padding:11px;border-radius:9px;cursor:pointer}
+.switch [aria-pressed=true]{background:var(--gold)}
+.phone{position:relative;border:9px solid var(--plum);border-radius:36px;background:#fff;height:560px;overflow:hidden}
+.screen{height:100%;overflow-y:auto;overscroll-behavior:auto;font-size:.94rem;line-height:1.45}
+.shop{display:flex;justify-content:space-between;padding:14px 16px;font-family:Gabarito,sans-serif;font-size:1.1rem;border-bottom:1px solid var(--line)}
+.shop span:last-child{font:400 .9rem "Atkinson Hyperlegible",sans-serif}
+.art{display:block;width:100%;background:#f7dfd3}
+.pad{padding:16px;display:grid;gap:12px}
+.pad h2{font-size:1.5rem}
+.price{font-size:1.25rem;font-weight:700}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;margin:0;padding:0}
+.sizes legend{padding:0 0 6px;font-weight:700}
+.sizes label{position:relative}
+.sizes input{position:absolute;opacity:0;inset:0}
+.sizes span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:8px;padding:9px 2px}
+.sizes input:checked+span{border-color:var(--plum);background:#f3ecf4;font-weight:700}
+.sizes input:focus-visible+span{outline:3px solid var(--plum);outline-offset:2px}
+.buy{width:100%;background:var(--green)}
+.buy:hover{background:#085a40}
+.ship{background:var(--mint);border-radius:8px;padding:10px 12px;color:#07452f}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:700}
+.dull{color:#75647a}
+.greybuy{background:#cfc6d1;color:#54425a;width:100%}
+.greybuy:hover{background:#cfc6d1}
+.blob{position:absolute;right:10px;bottom:16px;background:var(--rust);color:#fff;border-radius:22px;padding:13px 16px;font-size:.9rem;font-weight:700}
+.note{font-size:.95rem;margin-top:12px;text-align:center}
+[hidden]{display:none!important}
+.sec{padding:64px 0}
+.sec h2.big{font-size:clamp(1.9rem,5.5vw,2.7rem);letter-spacing:-.01em;margin-bottom:10px}
+.sub{max-width:56ch;color:var(--soft)}
+.offers{margin-top:28px;border-bottom:1px solid var(--line)}
+.offer{display:grid;gap:4px;padding:20px 0;border-top:1px solid var(--line)}
+.offer h3{font-size:1.35rem}
+.offer .cost{font-weight:700;font-size:1.1rem}
+.how{background:var(--plum);color:#fff}
+.how :focus-visible{outline-color:var(--gold)}
+.how ol{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:24px;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;column-gap:14px}
+.how li::before{content:counter(s);font:700 2rem/1 Gabarito,sans-serif;color:var(--gold);grid-row:span 2}
+.how h3{font-size:1.25rem;margin-bottom:4px}
+.about{display:grid;gap:36px}
+.about p+p{margin-top:14px}
+.contact{background:var(--gold);padding:56px 0}
+.contact .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
+.contact .plain{background:none;color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
+.contact .plain:hover{background:#ffd36b}
+footer{padding:24px 0;font-size:.95rem}
+@media(min-width:820px){
+ .top{padding-bottom:72px}.hero{grid-template-columns:1fr 340px;gap:40px 72px;align-items:start;grid-template-rows:auto 1fr}.demo{grid-column:2;grid-row:1/3}
+ .offer{grid-template-columns:260px 1fr 150px;gap:24px;align-items:baseline}.offer .cost{text-align:right}
+ .how ol{grid-template-columns:1fr 1fr;gap:36px 56px}.sec{padding:88px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="bar"><strong>Sara Hudson</strong><a href="#contact">Contact</a></div>
+ <div class="hero">
+  <div>
+   <h1>Your store should be easy to buy from</h1>
+   <p class="lead">I fix and build Shopify stores for small brands. Flat prices, and nothing goes live until you approve it.</p>
+   <a class="btn" href="#contact">Send me your store link</a>
+  </div>
+  <div class="demo">
+   <div class="switch" role="group" aria-label="Demo product page version">
+    <button type="button" aria-pressed="true" data-v="before">Before</button>
+    <button type="button" aria-pressed="false" data-v="after">After</button>
+   </div>
+   <div class="phone">
+    <div class="screen" id="screen" tabindex="0" role="region" aria-label="Demo product page, scrollable">
+     <div class="shop"><span>Burrow &amp; Bark</span><span id="cart">Cart (0)</span></div>
+     <svg class="art" id="art" viewBox="0 0 320 300" role="img" aria-label="Illustration of a round dog bed"><ellipse cx="160" cy="236" rx="126" ry="16" fill="#e9c5b3"/><path d="M38 170c0-46 54-72 122-72s122 26 122 72v26c0 30-54 48-122 48S38 226 38 196z" fill="#6f4a78"/><ellipse cx="160" cy="166" rx="106" ry="50" fill="#523159"/><ellipse cx="160" cy="174" rx="92" ry="39" fill="#ffe3a1"/><path d="M96 172c24-15 104-15 128 0" fill="none" stroke="#e5bd62" stroke-width="4" stroke-linecap="round"/><path d="M58 214c30 15 174 15 204 0" fill="none" stroke="#8c6695" stroke-width="4" stroke-dasharray="9 9" stroke-linecap="round"/></svg>
+     <div class="pad" id="before">
+      <h2>The Nook Dog Bed</h2>
+      <p class="dull">At Burrow &amp; Bark, we believe every dog deserves a place to call their own. That belief has guided us since the very beginning, and it shapes everything we make.</p>
+      <p class="dull">The Nook was born from a simple idea. What if a bed could feel like a hug? We tried many shapes before settling on the round one you see here.</p>
+      <p class="dull">Our fabrics are chosen with care. Our stitching is done with care. Our boxes are packed with care. Care is what we are about.</p>
+      <p class="dull">Dogs of all kinds enjoy The Nook, from small dogs to big dogs and the dogs in between.</p>
+      <p class="dull">For sizes, please see our sizing page. For shipping, please see our shipping page.</p>
+      <label>Title <select><option>Default Title</option></select></label>
+      <p>$89.00</p>
+      <button class="btn greybuy" type="button" data-add>Add to cart</button>
+     </div>
+     <div class="pad" id="after" hidden>
+      <h2>The Nook Dog Bed</h2>
+      <p class="price">$89</p>
+      <fieldset class="sizes"><legend>Size</legend>
+       <label><input type="radio" name="s" value="Fits dogs up to 25 lb. 24 inches across." checked><span>Small</span></label>
+       <label><input type="radio" name="s" value="Fits dogs up to 50 lb. 32 inches across."><span>Medium</span></label>
+       <label><input type="radio" name="s" value="Fits dogs up to 90 lb. 42 inches across."><span>Large</span></label>
+      </fieldset>
+      <p id="fit" aria-live="polite">Fits dogs up to 25 lb. 24 inches across.</p>
+      <button class="btn buy" type="button" data-add>Add to cart</button>
+      <p class="ship">Free shipping over $50. Returns within 30 days.</p>
+      <div>
+       <details><summary>Washing and care</summary><p>Unzip the cover and machine wash it cold.</p></details>
+       <details><summary>About the bed</summary><p>A round bed with a raised edge, so your dog can curl up and rest their head.</p></details>
+      </div>
+     </div>
+    </div>
+    <div class="blob" id="blob" aria-hidden="true">Chat with us!</div>
+   </div>
+   <p class="note">This is a demo I made up, not a client's store. Try both versions.</p>
+  </div>
+  <div class="found" aria-live="polite"><h2 id="foundh"></h2><ul class="changes" id="changes"></ul></div>
+ </div>
+</div></header>
+<main>
+ <section class="sec"><div class="wrap">
+  <h2 class="big">What I do, and what it costs</h2>
+  <p class="sub">You'll know the full price before I start. Each job covers an agreed list and one round of changes.</p>
+  <div class="offers">
+   <div class="offer"><h3>Store cleanup</h3><p>I check your store on mobile, send you a list, and fix what's on it: dead links, leftover products, messy filters, and pop-ups that cover buttons.</p><p class="cost">$300 flat</p></div>
+   <div class="offer"><h3>Product page redesign</h3><p>A clearer page with sizes, shipping, returns and the buy button where shoppers look for them.</p><p class="cost">From $500</p></div>
+   <div class="offer"><h3>New store setup</h3><p>Theme, products, payments and shipping, ready for you to launch.</p><p class="cost">From $1,500</p></div>
+   <div class="offer"><h3>Monthly care</h3><p>Regular checks and small fixes, so problems don't sit there for months.</p><p class="cost">From $150 a month</p></div>
+  </div>
+ </div></section>
+ <section class="sec how"><div class="wrap">
+  <h2 class="big">How a job works</h2>
+  <ol>
+   <li><h3>You send your store link</h3><p>I go through it on mobile and reply with what I'd fix first. That list is free.</p></li>
+   <li><h3>We agree on a flat price</h3><p>You pay half to start and half when you're happy with it.</p></li>
+   <li><h3>I work on a copy of your theme</h3><p>Your live store keeps running as it is, and you get a preview link.</p></li>
+   <li><h3>You approve it, then it goes live</h3><p>I check the store again after launch to make sure everything works.</p></li>
+  </ol>
+ </div></section>
+ <section class="sec"><div class="wrap about">
+  <div><h2 class="big">About me</h2>
+  <p class="sub">I'm Sara, a Shopify developer in Michigan. I also work in data analysis and SEO, so I look at how people find and use a store as well as how it looks.</p>
+  <p class="sub">You'll talk to me directly from the first message to launch day.</p></div>
+ </div></section>
+ <section class="contact" id="contact"><div class="wrap">
+  <h2 class="big" style="font-size:clamp(1.9rem,5.5vw,2.7rem)">Send me your store link</h2>
+  <p style="margin-top:10px;max-width:50ch">I'll reply with what I'd fix first. If your store doesn't need me, I'll tell you that too.</p>
+  <div class="row"><a class="btn" href="mailto:shudson8389@gmail.com?subject=My%20Shopify%20store&amp;body=Here%27s%20my%20store%20link%3A%20">Email Sara</a><button class="btn plain" type="button" id="copy">Copy email address</button></div>
+  <p style="margin-top:14px">shudson8389@gmail.com</p>
+ </div></section>
+</main>
+<footer><div class="wrap">© 2026 Sara Hudson</div></footer>
+<script>
+const $=s=>document.querySelector(s),text={
+ before:["The buy button is buried under five paragraphs","Shoppers can't see sizes on the page","Shipping and returns are on other pages","The chat bubble covers the page"],
+ after:["The price and buy button come first","Each size says which dogs it fits","Shipping and returns sit under the button","Nothing covers the page"]};
+function show(v){
+ $("#before").hidden=v!=="before";$("#after").hidden=v!=="after";$("#blob").hidden=v!=="before";
+ $("#art").setAttribute("viewBox",v==="before"?"0 0 320 300":"0 74 320 188");
+ $("#screen").scrollTop=0;
+ document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+ $("#foundh").textContent=v==="after"?"What I changed":"What's wrong with this page";
+ const u=$("#changes");u.classList.toggle("fixed",v==="after");
+ u.innerHTML=text[v].map(t=>`<li><span class="mark" aria-hidden="true">${v==="after"?"✓":"!"}</span><span>${t}</span></li>`).join("");
+}
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>show(b.dataset.v));
+let n=0;document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{$("#cart").textContent=`Cart (${++n})`;b.textContent="Added to cart";setTimeout(()=>b.textContent="Add to cart",1500)});
+document.querySelectorAll("[name=s]").forEach(r=>r.onchange=()=>$("#fit").textContent=r.value);
+$("#copy").onclick=async e=>{try{await navigator.clipboard.writeText("shudson8389@gmail.com");e.target.textContent="Copied"}catch{e.target.textContent="Press and hold the address below"}};
+show("before");
+</script>
+</body>
+</html>
