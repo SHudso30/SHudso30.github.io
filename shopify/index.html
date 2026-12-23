@@ -93,11 +93,17 @@ footer{padding:24px 0;font-size:.95rem}
  .how ol{grid-template-columns:1fr 1fr;gap:36px 56px}.sec{padding:88px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.work{padding:64px 0 0}
+.work a.shot{display:block;margin-top:28px;border-radius:14px;overflow:hidden}
+.work img{display:block;width:100%;height:auto}
+.does{display:grid;gap:18px 40px;margin:26px 0 24px}
+.does h3{font-size:1.2rem;margin-bottom:4px}
+@media(min-width:820px){.work{padding-top:88px}.does{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div class="bar"><strong>Sara Hudson</strong><a href="#contact">Contact</a></div>
+ <div class="bar"><strong>Sara Hudson</strong><span><a href="#work" style="margin-right:20px">Work</a><a href="#contact">Contact</a></span></div>
  <div class="hero">
   <div>
    <h1>Your store should be easy to buy from</h1>
@@ -149,6 +155,17 @@ footer{padding:24px 0;font-size:.95rem}
  </div>
 </div></header>
 <main>
+ <section class="work" id="work"><div class="wrap">
+  <h2 class="big" style="font-size:clamp(1.9rem,5.5vw,2.7rem);letter-spacing:-.01em;margin-bottom:10px">Elbowroom, a concept furniture store</h2>
+  <p class="sub">I made this one to show what a store can do when it answers shoppers' questions on the page. The brand is made up, but you can try everything.</p>
+  <a class="shot" href="/elbowroom/"><img src="elbowroom.webp" width="1280" height="760" alt="Elbowroom homepage: a sunlit blue dining room with an oak table set for six" loading="lazy"></a>
+  <div class="does">
+   <div><h3>How many will it seat?</h3><p>Drag a slider and the table grows from four seats to eight.</p></div>
+   <div><h3>Will it fit my room?</h3><p>Shoppers enter their room size and see the table drawn to scale.</p></div>
+   <div><h3>What goes with it?</h3><p>Tap any piece in the room photo to add it to the cart.</p></div>
+  </div>
+  <a class="btn" href="/elbowroom/">Try the store</a>
+ </div></section>
  <section class="sec"><div class="wrap">
   <h2 class="big">What I do, and what it costs</h2>
   <p class="sub">You'll know the full price before I start. Each job covers an agreed list and one round of changes.</p>
