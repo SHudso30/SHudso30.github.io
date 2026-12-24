@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twirl County western wear</title>
+<meta name="description" content="A concept western boutique where shoppers tap a photo to see each piece up close, buy the whole look, and find boots that fit their calf.">
+<meta name="claude:search" content="Concept online store for a made-up women's western wear brand called Twirl County, with real photos. Tap a photo to zoom in on the hat, jacket, jeans or boots, add the whole look to a cart, and find the right boot width from a calf measurement. A Shopify homepage design for boutiques.">
+<meta property="og:title" content="Twirl County, a concept western boutique">
+<meta property="og:description" content="Tap the photo, shop her look, and find boots that fit your calf.">
+<meta property="og:image" content="https://shudso30.github.io/twirlcounty/preview.jpg">
+<style>
+@font-face{font-family:Rozha;src:url(font/rozha.woff2);font-display:swap}
+@font-face{font-family:Hanken;src:url(font/hanken.woff2);font-weight:100 900;font-display:swap}
+:root{--wood:#1d100b;--pink:#f4c3d0;--gold:#f3e07a;--red:#c42a35;--white:#fdf9f8;--g:10px}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 17px/1.5 Hanken,Arial,sans-serif;color:var(--wood);background:var(--wood)}
+h1,h2,h3,.logo,.big{font-family:Rozha,Georgia,serif;font-weight:400;line-height:1}
+h2{font-size:clamp(2.3rem,4.6vw,4rem);text-wrap:balance}
+h3{font-size:1.55rem;line-height:1.1}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+img{display:block}
+:focus-visible{outline:3px solid var(--wood);outline-offset:3px;border-radius:3px}
+header :focus-visible,.ph :focus-visible{outline-color:#fff}
+.btn{display:inline-block;border:0;background:var(--red);color:#fff;font-weight:700;padding:15px 26px;min-height:52px;text-decoration:none;border-radius:3px}
+.btn:hover{background:#a51f2a}.btn:disabled{background:#8d7f7b;cursor:default}
+.dk{background:var(--wood)}.dk:hover{background:#43281e}
+.x{border:0;background:none;text-decoration:underline;text-underline-offset:4px;font-weight:600;padding:9px 0;min-height:44px}
+/* the page is a window: glass panes in dark wood */
+.win{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);padding:0 var(--g);margin-bottom:var(--g)}
+.pane{position:relative;overflow:hidden;padding:clamp(24px,3.6vw,60px)}
+.pink{background:var(--pink) url(img/pink.webp) 0 0/440px;background-blend-mode:multiply}
+.gold{background:var(--gold) url(img/gold.webp) 0 0/380px;background-blend-mode:multiply}
+.white{background:var(--white)}
+.ph{padding:0;background:#3a2219}.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;padding:0 clamp(16px,2vw,30px);color:#fff}
+.logo{font-size:1.75rem;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:30px}nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.cartb{border:0;color:var(--wood);background:var(--gold);font-weight:700;border-radius:3px;padding:10px 18px;min-height:44px}
+/* hero */
+#top{grid-template-rows:1fr auto;height:max(640px,calc(100svh - 86px));max-height:1000px}
+#top .say{grid-column:1/8;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+#top h1{font-size:clamp(3.6rem,8.6vw,9rem);line-height:.86;letter-spacing:-.015em}
+#top .say p{max-width:34ch;margin:26px 0 0;font-size:1.12rem}
+#top .her{grid-column:8/13;grid-row:1/3}#top .her img{object-position:52% 18%}
+#top .b1{grid-column:1/5;height:clamp(170px,27vh,260px)}#top .b1 img{object-position:50% 45%}
+#top .b2{grid-column:5/8;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:clamp(18px,2vw,30px)}
+#top .b2 p{font-weight:600;line-height:1.35}
+/* look */
+#look .shot{grid-column:1/8;min-height:min(92vh,900px)}
+.zoom{position:absolute;inset:0;transition:transform .9s cubic-bezier(.3,.75,.2,1);transform-origin:0 0}
+.zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.dot{position:absolute;width:48px;height:48px;margin:-24px;border:0;background:none;padding:0;border-radius:50%}
+.dot i{position:absolute;inset:9px;border-radius:50%;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.4);transition:transform .25s}
+.dot i:after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--red)}
+.dot:hover i,.dot[aria-pressed=true] i{transform:scale(1.3)}
+.in .dot{opacity:0;pointer-events:none}
+.tag{position:absolute;left:18px;bottom:18px;right:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--white);padding:12px 18px;border-radius:3px}
+#look .list{grid-column:8/13;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vw,48px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.tabs button{border:2px solid var(--wood);background:none;font-weight:700;padding:9px 16px;min-height:46px;border-radius:3px}
+.tabs button[aria-pressed=true]{background:var(--wood);color:#fff}
+.it{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;border-top:1.5px solid var(--wood);padding:11px 0}
+.it input{width:24px;height:24px;accent-color:var(--red);margin:0}
+.it button{border:0;background:none;text-align:left;padding:4px 0;min-height:44px;line-height:1.3}
+.it b{display:block;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.it button:hover b,.it.on b{color:var(--red)}
+.it select{border:1.5px solid var(--wood);background:#fff;border-radius:3px;padding:8px;min-height:44px}
+.sum{border-top:1.5px solid var(--wood);padding-top:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.sum p{font:400 2rem/1 Rozha,serif}
+/* boots */
+.b{display:contents}
+#boots .hd{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
+#boots .hd p{max-width:38ch}
+#boots .ph{height:clamp(280px,33vw,500px)}
+#boots .c{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(18px,1.8vw,28px);flex-wrap:wrap}
+#boots article{grid-column:span 4;display:grid;gap:var(--g);grid-template-rows:auto 1fr}
+/* calf */
+#calf .shot{grid-column:1/8;min-height:min(86vh,800px)}
+#calf .shot svg{position:absolute;inset:0;width:100%;height:100%}
+#calf .fit{grid-column:8/13;display:flex;flex-direction:column;justify-content:center}
+.f{display:grid;gap:8px;margin-top:26px}.f>label,.f .lab{display:flex;justify-content:space-between;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:var(--wood)}
+input[type=range]::-moz-range-track{height:5px;background:var(--wood)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-14px;border-radius:50%;background:var(--red);border:4px solid #fff;box-shadow:0 0 0 1.5px var(--wood)}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;box-sizing:border-box;border-radius:50%;background:var(--red);border:4px solid #fff;box-shadow:0 0 0 1.5px var(--wood)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0}
+.sizes label{position:relative}
+.sizes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sizes span{display:grid;place-items:center;min-width:48px;height:46px;border:2px solid var(--wood);border-radius:3px;font-weight:700}
+.sizes input:checked+span{background:var(--wood);color:#fff}
+.sizes input:focus-visible+span{outline:3px solid var(--wood);outline-offset:3px}
+.res{margin:28px 0 20px;min-height:8.4em}#ans{font:400 2.1rem/1.05 Rozha,serif;margin-bottom:8px}
+/* foot */
+#end .ph{grid-column:1/9;min-height:clamp(260px,40vw,600px)}#end .ph img{object-position:50% 30%}
+#end .say{grid-column:9/13;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.big{font-size:clamp(3rem,5.4vw,5.4rem);line-height:.88}
+#end p+p{margin-top:10px}#end .sm{font-size:1rem}
+/* cart */
+dialog{border:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(440px,100%);max-width:100%;padding:24px;background:var(--white);color:var(--wood)}
+dialog::backdrop{background:rgba(29,16,11,.6)}
+dialog .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}dialog h2{font-size:2.2rem}
+.li{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center;padding:12px 0;border-top:1.5px solid rgba(29,16,11,.3)}
+.li .x{padding:4px 0;justify-self:end}
+#tot{display:flex;justify-content:space-between;font:400 1.6rem Rozha,serif;border-top:1.5px solid var(--wood);padding:18px 0}
+dialog .btn{width:100%}#note{margin-top:14px}
+@media(max-width:900px){
+ :root{--g:8px}nav{display:none}header{height:66px}
+ .win>*,#top .say,#top .her,#look .shot,#look .list,#calf .shot,#calf .fit,#end .ph,#end .say,#boots article{grid-column:1/-1}
+ #top{height:auto;max-height:none;grid-template-rows:none}
+ #top .her{grid-row:1;height:112vw;max-height:78svh}
+ #top .b1{grid-column:1/7;height:auto;min-height:40vw}#top .b2{grid-column:7/13;padding:16px;gap:14px}#top .b2 .btn{padding:14px 16px}.sizes{gap:6px}.sizes span{min-width:44px}
+ #look .shot{min-height:0;aspect-ratio:1568/1650}#calf .shot{min-height:0;aspect-ratio:1.15}
+ #boots .ph{height:70vw}.res{min-height:0}
+ .tag{left:10px;right:10px;bottom:10px;padding:8px 14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zoom,.dot i{transition:none}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top">Twirl County</a><nav aria-label="Main"><a href="#look">Shop her look</a><a href="#boots">Boots</a><a href="#calf">Boot fit</a></nav><button class="cartb" id="open" aria-haspopup="dialog">Cart <span id="n">0</span></button></header>
+<main>
+<section class="win" id="top">
+ <div class="pane pink say"><h1>Dressed for the encore</h1><p>Fringe, felt and good boots for nights that start at the rodeo and end on Broadway.</p></div>
+ <div class="pane ph her"><img src="img/hero.webp" width="1500" height="2047" alt="Woman in a red felt cowboy hat, black fringe leather jacket and dark jeans sitting on a bar"></div>
+ <a class="pane ph b1" href="#boots" aria-label="See the boots"><img src="img/tan.webp" alt="Tan cowboy boots with cream embroidery on a barrel"></a>
+ <div class="pane gold b2"><p>See everything she's wearing, up close.</p><a class="btn" href="#look">Shop her look</a></div>
+</section>
+<section class="win" id="look">
+ <div class="pane ph shot" id="shot"><div class="zoom" id="zoom"></div><div class="tag" id="tag" hidden><span id="tn"></span><button class="x" id="out" style="white-space:nowrap">Back to photo</button></div></div>
+ <div class="pane white list"><h2>Shop her look</h2><p style="margin-top:12px">Tap a dot or a name to see it up close.</p><div class="tabs" id="tabs"></div><div id="its"></div><div class="sum"><p id="lt" aria-live="polite"></p><button class="btn" id="la"></button></div></div>
+</section>
+<section class="win" id="boots">
+ <div class="pane pink hd"><h2>Boots for dancing home in</h2><p>Three leather pairs, all made to be seen under a stage light.</p></div>
+ <article><div class="pane ph"><img src="img/tan.webp" alt="Tan cowboy boots with cream embroidery" loading="lazy"></div><div class="pane white c"><div><h3>Honeysuckle</h3><p>Tan with cream stitching, $310</p></div><button class="btn dk" data-add="Honeysuckle boot|310">Add</button></div></article>
+ <article><div class="pane ph"><img src="img/brown.webp" alt="Dark brown cowboy boots with cream embroidery and small crystals" loading="lazy" style="object-position:45% 50%"></div><div class="pane white c"><div><h3>Nightcap</h3><p>Dark brown with crystals, $325</p></div><button class="btn dk" data-add="Nightcap boot|325">Add</button></div></article>
+ <article><div class="pane ph"><img src="img/tall.webp" alt="Tall brown leather boot being pulled on" loading="lazy"></div><div class="pane white c"><div><h3>Tall Tale</h3><p>Knee-high, in three widths, $395</p></div><a class="btn dk" href="#calf">Find my fit</a></div></article>
+</section>
+<section class="win" id="calf">
+ <div class="pane ph shot"><img src="img/tall.webp" alt="Hands pulling on a tall brown leather western boot" loading="lazy"><svg viewBox="0 0 1600 1300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="tape"></svg></div>
+ <div class="pane gold fit"><h2>Will they fit your calf?</h2><p style="margin-top:14px;max-width:42ch">Wrap a soft tape around the widest part of your calf, over the jeans or tights you'll wear.</p>
+ <div class="f"><label for="cf"><span>Your calf</span><output id="cfo" for="cf"></output></label><input type="range" id="cf" min="12" max="21" step=".25" value="16"></div>
+ <div class="f"><span class="lab" id="sl">Your boot size</span><fieldset class="sizes" id="sz" aria-labelledby="sl"></fieldset></div>
+ <div class="res" aria-live="polite"><p id="ans"></p><p id="why"></p></div><button class="btn" id="ca" style="align-self:flex-start">Add Tall Tale boots</button></div>
+</section>
+</main>
+<footer class="win" id="end">
+ <div class="pane ph"><img src="img/bar.webp" alt="Woman in a red cowboy hat sitting on a barrel bar in front of pink and yellow window glass" loading="lazy"></div>
+ <div class="pane pink say"><p class="big">Twirl County</p><div class="sm"><p>This is a concept store. The brand, products, prices and sizes are made up. Photos by Mike C and brunounreal on Pexels.</p><p>Design and build by <a href="https://shudso30.github.io/shopify/">Sara Hudson</a>, with AI-assisted design and code.</p></div></div>
+</footer>
+<dialog id="cart" aria-labelledby="ct"><div class="hd"><h2 id="ct">Your cart</h2><button class="x" id="close">Close</button></div><div id="items"></div><p id="tot"><span>Total</span><span id="tt"></span></p><button class="btn" id="co">Check out</button><p id="note" role="status"></p></dialog>
+<script>
+const $=i=>document.getElementById(i),usd=v=>'$'+v.toLocaleString('en-US');
+let cart=[];try{cart=JSON.parse(localStorage.getItem('twirl2')||'[]')}catch(e){}
+function draw(){try{localStorage.setItem('twirl2',JSON.stringify(cart))}catch(e){}
+ $('n').textContent=cart.length;$('items').innerHTML=cart.length?cart.map((i,k)=>`<div class="li"><b>${i.n}</b><span>${usd(i.p)}</span><span>${i.s||''}</span><button class="x" data-rm="${k}" aria-label="Remove ${i.n}">Remove</button></div>`).join(''):'<p style="padding:14px 0">Nothing in here yet. The boots are a good place to start.</p>';
+ $('tt').textContent=usd(cart.reduce((a,i)=>a+i.p,0));$('co').hidden=$('tot').hidden=!cart.length;$('note').textContent=''}
+const add=(...a)=>{cart.push(...a);draw();$('cart').showModal()};
+$('open').onclick=()=>$('cart').showModal();$('close').onclick=()=>$('cart').close();
+$('cart').onclick=e=>{if(e.target===$('cart'))$('cart').close();const r=e.target.dataset.rm;if(r){cart.splice(+r,1);draw()}};
+$('co').onclick=()=>$('note').textContent='This is a demo store, so there\'s no checkout. Nothing has been charged.';
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const[n,p]=b.dataset.add.split('|');add({n,p:+p,s:'Size 8'})});draw();
+// looks: x and y are where the piece sits in the photo, z is how far to zoom
+const A=['XS','S','M','L','XL'],J=['25','26','27','28','29','30','31','32'],B=['6','7','8','9','10','11'],HT=['S','M','L'];
+const K=[{t:'The red hat look',i:'look1',r:1568/1650,alt:'Woman tipping a red cowboy hat, wearing a black fringe jacket, printed shirt, wide-leg jeans and black fringe boots',p:[['Big Tipper hat','Red felt',165,HT,'M',52,13.5,2.5],['Long Goodbye jacket','Black leather with fringe',425,A,'M',38,34,2],['Good Manners shirt','White print with snaps',98,A,'M',53,35,2.6],['Slow Dance jeans','Dark wide leg',148,J,'28',55,54,2],['Last Song boots','Black with fringe',345,B,'8',64,82,2.5]]},
+{t:'The fringe look',i:'look2',r:1568/1650,alt:'Woman seen from behind holding a brown felt hat, wearing a rust shirt with long knotted fringe and a turquoise cuff',p:[['Side Door hat','Brown felt',155,HT,'M',50,20,2.1],['Curtain Call shirt','Rust with knotted fringe',188,A,'M',34,48,2],['Small Fortune cuff','Silver tone and turquoise',140,['One size'],'One size',24,16.5,3.2]]}];
+let li=0,cur=-1,st=K.map(k=>k.p.map(p=>({on:true,s:p[4]})));
+function place(){const s=$('shot').getBoundingClientRect(),k=K[li],w=Math.max(s.width,s.height*k.r),h=w/k.r,ox=(s.width-w)/2,oy=(s.height-h)*.4,z=$('zoom');z.style.width=w+'px';z.style.height=h+'px';z.style.right=z.style.bottom='auto';
+ if(cur<0)z.style.transform=`translate(${ox}px,${oy}px)`;else{const p=k.p[cur],q=p[7],c=(v,lo)=>Math.min(0,Math.max(lo,v));z.style.transform=`translate(${c(s.width/2-w*p[5]/100*q,s.width-w*q)}px,${c(s.height*.46-h*p[6]/100*q,s.height-h*q)}px) scale(${q})`}
+ z.classList.toggle('in',cur>=0);$('tag').hidden=cur<0;if(cur>=0)$('tn').innerHTML=`<b>${k.p[cur][0]}</b>, ${usd(k.p[cur][2])}`;
+ document.querySelectorAll('.it').forEach((e,i)=>e.classList.toggle('on',i===cur));document.querySelectorAll('.dot').forEach((d,i)=>{d.tabIndex=cur<0?0:-1})}
+function look(){const k=K[li];$('tabs').innerHTML=K.map((x,i)=>`<button data-l="${i}" aria-pressed="${i===li}">${x.t}</button>`).join('');
+ $('zoom').style.transition='none';$('zoom').innerHTML=`<img src="img/${k.i}.webp" alt="${k.alt}">`+k.p.map((p,i)=>`<button class="dot" data-d="${i}" style="left:${p[5]}%;top:${p[6]}%" aria-label="${p[0]} up close"><i></i></button>`).join('');
+ $('its').innerHTML=k.p.map((p,i)=>`<div class="it"><input type="checkbox" data-c="${i}" ${st[li][i].on?'checked':''} aria-label="Include ${p[0]}"><button data-d="${i}"><b>${p[0]}</b>${p[1]}, ${usd(p[2])}</button>${p[3].length>1?`<select data-s="${i}" aria-label="${p[0]} size">${p[3].map(s=>`<option ${s===st[li][i].s?'selected':''}>${s}</option>`).join('')}</select>`:'<span>One size</span>'}</div>`).join('');cur=-1;place();void $('zoom').offsetWidth;$('zoom').style.transition='';tot()}
+const tot=()=>{const a=K[li].p.filter((p,i)=>st[li][i].on);$('lt').textContent=usd(a.reduce((x,p)=>x+p[2],0));$('la').disabled=!a.length;$('la').textContent=a.length===K[li].p.length?'Add the whole look':a.length?`Add ${a.length} ${a.length>1?'pieces':'piece'}`:'Nothing picked'};
+$('tabs').onclick=e=>{const l=e.target.dataset.l;if(l===undefined)return;li=+l;look();$('tabs').children[li].focus()};
+const go=e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=+b.dataset.d;cur=cur===i?-1:i;place();if(b.classList.contains('dot'))$('out').focus({preventScroll:true});else if(innerWidth<901)$('shot').scrollIntoView({block:'start'})};
+$('zoom').onclick=go;$('its').onclick=go;$('out').onclick=()=>{cur=-1;place()};
+$('its').onchange=e=>{const d=e.target.dataset;if(d.c!==undefined)st[li][d.c].on=e.target.checked;if(d.s!==undefined)st[li][d.s].s=e.target.value;tot()};
+$('la').onclick=()=>add(...K[li].p.map((p,i)=>st[li][i].on&&{n:p[0],p:p[2],s:p[3].length>1?'Size '+st[li][i].s:'One size'}).filter(Boolean));
+look();new ResizeObserver(()=>{$('zoom').style.transition='none';place();void $('zoom').offsetWidth;$('zoom').style.transition=''}).observe($('shot'));
+addEventListener('load',()=>setTimeout(()=>{new Image().src='img/look2.webp'},600));
+// calf
+const WN=['regular','wide','extra-wide'];let bz='8',pick;
+$('sz').innerHTML=B.map(s=>`<label><input type="radio" name="bz" value="${s}" ${s==='8'?'checked':''}><span>${s}</span></label>`).join('');
+const inch=v=>{const w=Math.floor(v),q={0:'',.25:'¼',.5:'½',.75:'¾'}[v-w];return `${w||!q?w:''}${q} in`};
+function calf(){const c=+$('cf').value,op=[0,2,4].map(a=>15.25+(+bz-8)*.25+a);$('cfo').textContent=inch(c);$('cf').setAttribute('aria-valuetext',inch(c));
+ let i=op.findIndex(o=>o-c>=.5);const no=i<0;if(no)i=2;const r=op[i]-c;pick=WN[i];
+ $('ans').textContent=no?'Our widest will be too snug.':`Get the ${WN[i]} calf.`;
+ $('why').textContent=no?`In a size ${bz}, it opens to ${inch(op[2])}. A shorter boot that stops below the widest part of your calf would be comfier.`:`In a size ${bz}, it opens to ${inch(op[i])}. That leaves you ${inch(r)} of room${r>2.5?', so expect a looser fit':''}.`;
+ $('ca').hidden=no;
+ // measuring tape across the widest part of the boot
+ const a=[806,434],b=[1082,606],n=[-.53,.85],bow=46,pt=t=>[a[0]+(b[0]-a[0])*t+n[0]*bow*4*t*(1-t),a[1]+(b[1]-a[1])*t+n[1]*bow*4*t*(1-t)],w=20;let d='',tk='';for(let j=0;j<=30;j++){const p=pt(j/30);d+=(j?'L':'M')+p}
+ const off=(c%1)*8;for(let j=0;j<34;j++){const t=(j+off/8)/33;if(t<.01||t>.99)continue;const p=pt(t),q=j%4?9:19;tk+=`M${p[0]-n[0]*w} ${p[1]-n[1]*w}l${n[0]*q} ${n[1]*q}`}
+ $('tape').innerHTML=`<path d="${d}" fill="none" stroke="#1d100b" stroke-opacity=".45" stroke-width="${w*2+10}" transform="translate(-3 7)"/><path d="${d}" fill="none" stroke="#f3e07a" stroke-width="${w*2}"/><path d="${tk}" stroke="#1d100b" stroke-width="2.5"/><path d="M${b} L1190 660" stroke="#fff" stroke-width="4"/><rect x="1188" y="616" width="216" height="88" rx="4" fill="#fdf9f8"/><text x="1296" y="676" text-anchor="middle" font-family="Rozha,Georgia" font-size="50" fill="#1d100b">${inch(c)}</text>`}
+$('cf').oninput=calf;$('sz').onchange=e=>{bz=e.target.value;calf()};$('ca').onclick=()=>add({n:'Tall Tale boot',p:395,s:`Size ${bz}, ${pick} calf`});calf();
+</script>
+</body>
+</html>
